@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+
+<html lang="fr"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>IWDisateur</title><style>
+   :root{
+  --gold: goldenrod;
+  --gold2:#c79a35;
+  --line:#96846e;
+  --brown:#655949;
+  --brown2:#41382f;
+  --paper:#4b463f;
+  --paper2:#37332e;
+  --text:#deded9;
+  --muted:#c4bfb7;
+  --black:#080706;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  padding:0 0 50px;
+  cursor:default;
+  color:var(--text);
+  background:
+    radial-gradient(ellipse at 20% 10%, rgba(120,95,55,.14), transparent 34%),
+    radial-gradient(ellipse at 80% 60%, rgba(95,70,40,.11), transparent 38%),
+    linear-gradient(#080706,#15120e 45%,#080706);
+  font-family:Verdana,Tahoma,Arial,sans-serif;
+  font-size:16px;
+}
+#cartouche{
+  width:calc(100% - 4cm);
+  max-width:none;
+  margin:20px 2cm 0;
+}
+#header{
+  text-align:center;
+  padding:8px 20px 18px;
+  min-height:245px;
+  border:1px solid var(--gold);
+  border-top:5px solid var(--gold);
+  border-bottom:5px solid var(--gold);
+  border-radius:4px;
+  box-shadow:8px 8px 15px #000;
+  background:
+    linear-gradient(rgba(255,255,255,.06),rgba(0,0,0,.16)),
+    radial-gradient(ellipse at center, #514a40 0,#2c2925 55%,#080706 100%);
+}
+h1{
+  line-height:170%;
+  font-size:225%;
+  color:var(--gold);
+  margin:0;
+  text-shadow:.1rem .1rem .25rem #000;
+}
+.subtitle{
+  margin:2px auto 18px;
+  color:#eee9dd;
+  font-size:105%;
+  font-weight:bold;
+}
+.header-rule{
+  width:90%;
+  height:1px;
+  margin:18px auto;
+  background:var(--gold);
+}
+.header-grid{
+  position:relative;
+  width:100%;
+  height:3.4em;
+  margin:0 auto;
+  font-size:105%;
+}
+.header-col{
+  position:absolute;
+  top:0;
+  width:max-content;
+  text-align:left;
+  line-height:170%;
+  transform:translateX(-50%);
+}
+.header-col-left{left:25%}
+.header-col-right{left:75%}
+.header-grid strong{color:#f1eee8}
+#menu{
+  font-weight:bold;
+  margin-top:20px;
+  padding:10px 18px;
+  text-align:center;
+  color:var(--gold);
+  line-height:220%;
+  border-top:1px solid #51483b;
+  border-bottom:1px solid #17130f;
+  border-radius:4px;
+  box-shadow:5px 5px 12px #000;
+  background:linear-gradient(#5f5447,#342d25 45%,#1a1713);
+}
+a:link,a:visited{color:var(--gold);text-decoration:none}
+a:hover,a:focus{text-decoration:underline;color:#eee}
+#maindiv{margin:0 auto;width:100%}
+.content{
+  background:
+    radial-gradient(circle at 15% 0, rgba(255,255,255,.035), transparent 26%),
+    linear-gradient(135deg, rgba(255,255,255,.025), transparent 35%),
+    linear-gradient(var(--paper),var(--paper2));
+  padding:0 0 28px;
+  margin:50px auto;
+  border-width:1px 1px 4px 10px;
+  border-style:solid;
+  border-color:var(--brown);
+  position:relative;
+  border-radius:4px;
+  box-shadow:8px 8px 15px #000;
+  overflow:hidden;
+}
+h2{
+  line-height:170%;
+  display:block;
+  text-align:left;
+  text-indent:30px;
+  padding:3px 0;
+  margin:0;
+  border-top:2px dotted var(--line);
+  border-bottom:2px dotted var(--line);
+  font-size:160%;
+  background:linear-gradient(#50473d,#2d2822);
+}
+h2::first-letter{color:var(--gold)}
+h3,h4{
+  line-height:170%;
+  margin:14px auto 8px;
+  width:90%;
+  padding:0;
+}
+h3{font-size:140%;color:#eee}
+h4{font-size:120%;color:var(--gold)}
+p{
+  text-align:justify;
+  font-size:110%;
+  line-height:150%;
+  margin:10px auto;
+  width:90%;
+}
+ul{
+  line-height:170%;
+  margin-left:4%;
+  width:87%;
+}
+hr{
+  margin:20px auto;
+  width:90%;
+  height:1px;
+  border:0;
+  background:var(--gold);
+}
+.important{
+  font-size:110%;
+  text-align:left;
+  border-width:1px 4px;
+  border-style:solid;
+  border-color:var(--gold);
+  padding:10px 16px;
+  margin:18px auto;
+  width:84%;
+  line-height:160%;
+  background:rgba(0,0,0,.13);
+}
+.note{
+  color:#f0eadf;
+  border-left:4px solid var(--gold);
+  width:88%;
+  margin:18px auto;
+  padding:10px 14px;
+  background:rgba(0,0,0,.16);
+  line-height:160%;
+}
+
+/* Grandes zones repliables */
+details.zone{
+  width:90%;
+  margin:14px auto;
+  border:1px solid #796b58;
+  border-left:5px solid var(--gold);
+  border-radius:3px;
+  background:rgba(0,0,0,.18);
+  box-shadow:0 2px 7px rgba(0,0,0,.35);
+}
+details.zone > summary{
+  list-style:none;
+  cursor:pointer;
+  padding:11px 15px;
+  font-weight:bold;
+  font-size:125%;
+  color:#eee;
+  background:linear-gradient(#4d4439,#29251f);
+  user-select:none;
+}
+details.zone > summary::-webkit-details-marker{display:none}
+details.zone > summary::before{
+  content:"▶";
+  color:var(--gold);
+  margin-right:10px;
+}
+details.zone[open] > summary::before{content:"▼"}
+.zonebody{padding:10px 16px 18px}
+.zonebody h4{
+  width:100%;
+  margin:14px 0 5px;
+  padding-bottom:3px;
+  border-bottom:1px solid #6c6153;
+}
+.zonebody ul{width:96%;margin-left:1.5%}
+
+/* Spoiler imbriqué : option plus difficile */
+details.hard{
+  width:96%;
+  margin:20px auto 4px;
+  border:1px solid var(--gold2);
+  background:#29251f;
+}
+details.hard > summary{
+  list-style:none;
+  cursor:pointer;
+  padding:9px 12px;
+  font-weight:bold;
+  color:var(--gold);
+  background:linear-gradient(#443a2e,#211d18);
+}
+details.hard > summary::-webkit-details-marker{display:none}
+details.hard > summary::before{
+  content:"▶";
+  margin-right:8px;
+}
+details.hard[open] > summary::before{content:"▼"}
+.hardbody{padding:10px 14px}
+
+/* Versions */
+details.versionbox{
+  width:90%;
+  margin:11px auto;
+  border-top:1px solid var(--gold);
+  border-bottom:1px solid var(--gold);
+}
+details.versionbox > summary{
+  cursor:pointer;
+  padding:7px 5px;
+  font-weight:bold;
+  color:#eee;
+}
+.versionbody{padding:4px 12px 10px}
+.versionbody ul{width:95%}
+
+.backtop{
+  text-align:right;
+  font-weight:bold;
+  margin:20px 5% 0;
+}
+.small{font-size:95%;color:var(--muted)}
+@media(max-width:760px){
+  #cartouche{width:96%;margin:12px auto 0}
+  .header-grid{height:auto}
+  .header-col{
+    position:static;
+    width:auto;
+    transform:none;
+    margin:5px 8%;
+  }
+  #header{min-height:0}
+  details.zone,p,.important,.note{width:94%}
+}
+
+
+/* Listes de l'Interplan */
+.item-list,.spell-level{width:90%;margin:14px auto;}
+.item-entry,.spell-entry{padding:10px 14px;margin:0;border-bottom:1px solid #6c6153;background:rgba(0,0,0,.08);}
+.item-entry:last-child,.spell-entry:last-child{border-bottom:0;}
+.item-head{display:flex;gap:14px;align-items:baseline;justify-content:space-between;flex-wrap:wrap;}
+.item-name,.spell-name{font-weight:bold;color:#eee;font-size:112%;}
+.item-type{color:var(--gold);font-weight:bold;white-space:nowrap;}
+.item-restriction{color:var(--muted);font-style:italic;width:100%;margin-top:2px;}
+.item-desc,.spell-desc{margin:5px 0 0;width:100%;font-size:102%;line-height:150%;text-align:left;}
+.spell-level{border:1px solid #796b58;border-left:5px solid var(--gold);border-radius:3px;overflow:hidden;background:rgba(0,0,0,.15);}
+.spell-level h3{width:100%;margin:0;padding:8px 14px;background:linear-gradient(#4d4439,#29251f);color:var(--gold);}
+.placeholder{width:88%;margin:18px auto;padding:12px 15px;border:1px dashed #8b7a63;color:var(--muted);background:rgba(0,0,0,.12);}
+.credits-list{width:90%;margin:10px auto;line-height:165%;}
+
+details.item-category-spoiler{
+  width:90%;
+  margin:16px auto;
+  border:1px solid #796b58;
+  border-left:5px solid var(--gold);
+  border-radius:3px;
+  overflow:hidden;
+  background:rgba(0,0,0,.15);
+}
+details.item-category-spoiler > summary{
+  list-style:none;
+  cursor:pointer;
+  padding:10px 14px;
+  font-weight:bold;
+  font-size:140%;
+  color:var(--gold);
+  background:linear-gradient(#4d4439,#29251f);
+  user-select:none;
+}
+details.item-category-spoiler > summary::-webkit-details-marker{display:none;}
+details.item-category-spoiler > summary::before{content:"▶";margin-right:10px;}
+details.item-category-spoiler[open] > summary::before{content:"▼";}
+.item-category-body{padding:0;}
+.item-category-body .item-entry{margin:0;}
+  
+
+details.spell-level > summary{
+  color:var(--gold);
+}
+  
+
+/* Spoilers imbriqués : même format, titre plus petit */
+.item-entry details.item-category-spoiler > summary{
+  font-size:100%;
+}
+   .item-source-ref{
+  font-size:70%;
+  color:var(--muted);
+  vertical-align:super;
+  font-weight:normal;
+}
+   /* Chandelle du monstre : sources des pierres */
+.stone-name{
+  font-weight:normal;
+  color:var(--text);
+}
+.interplan-source{
+  color:#eee;
+  font-weight:normal;
+  white-space:nowrap;
+}
+   /* Anneau alchimique : présentation type sorts */
+.alchemy-effects{
+  width:88%;
+  margin:10px auto 14px;
+  line-height:150%;
+}
+.alchemy-effects > li{
+  margin:8px 0 12px;
+}
+.alchemy-potion-name{
+  color:#eee;
+  font-weight:bold;
+}
+.alchemy-potion-effect{
+  margin-top:2px;
+  color:var(--text);
+}
+  
+/* Tableaux propres à IWDisateur, avec la palette du modèle commun */
+table.mods{border-collapse:collapse;width:90%;margin:12px auto 23px;font-size:105%;line-height:155%;}
+table.mods th,table.mods td{border:1px solid #796b58;padding:10px 12px;text-align:left;vertical-align:top;}
+table.mods th{color:var(--gold);background:#29251f;}
+table.mods tr:nth-child(even){background:rgba(0,0,0,.13)}
+.install-steps{width:88%;margin:12px auto;line-height:175%;font-size:110%}
+.history{width:90%;margin:14px auto;line-height:170%;font-size:110%}
+.history dt{color:var(--gold);font-weight:bold;margin-top:12px}
+.history dd{margin-left:20px}
+.backtop{text-align:right;width:90%;margin:17px auto 0}
+@media(max-width:720px){#cartouche{width:96%;margin:10px auto} .header-grid{height:auto;display:flex;justify-content:space-around;gap:12px}.header-col{position:static;transform:none;width:auto}table.mods{font-size:92%;width:96%}table.mods th,table.mods td{padding:7px}}
+
+/* Séparation verticale commune aux six tableaux : première colonne plus étroite, à gauche. */
+table.mods{table-layout:fixed;}
+table.mods colgroup col:first-child{width:320px !important;}
+table.mods colgroup col:last-child{width:auto !important;}
+table.mods th,table.mods td{overflow-wrap:anywhere;word-wrap:break-word;}
+@media(max-width:600px){table.mods colgroup col:first-child{width:320px !important;}table.mods colgroup col:last-child{width:auto !important;}}
+</style></head><body><div id="cartouche"><a id="top"></a><div id="header"><h1>IWDisateur</h1><div class="subtitle">Installer sur Icewind Dale: Enhanced Edition des mods conçus pour Baldur's Gate II: Enhanced Edition</div><div class="header-rule"></div><div class="header-grid"><div class="header-col header-col-left"><div><strong>Auteur :</strong> Deratiseur</div><div><strong>Type :</strong> Adaptation de mods</div></div><div class="header-col header-col-right"><div><strong>Jeu :</strong> IWDEE</div><div><strong>Version :</strong> 3.5</div></div></div></div><div id="menu"><a href="#intro">Présentation</a> • <a href="#installation">Installation</a> • <a href="#mods">Mods pris en charge</a> • <a href="#versions">Mise à jour</a></div><div id="maindiv"><section class="content" id="intro"><h2>Présentation du module</h2><p>IWDisateur permet d’installer dans <strong>Icewind Dale: Enhanced Edition (IWDEE)</strong> certains mods initialement prévus pour <strong>Baldur’s Gate II: Enhanced Edition (BG2EE)</strong>. Il prépare les mods compatibles présents dans le dossier du jeu avant leur installation.</p><div class="note">Remarque : certains mods de quêtes conservent dans leurs textes des références à Athkatla et à ses quartiers. Adapter ces textes demanderait de modifier toutes les traductions, ce qui n’a pas été fait.</div><div class="backtop"><a href="#top">Retour en haut</a></div></section><section class="content" id="installation"><h2>Installation</h2><ol class="install-steps"><li>Copiez IWDisateur ainsi que les mods BG2EE pris en charge que vous souhaitez installer dans le répertoire d’IWDEE (<code>00798</code>).</li><li>Installez <strong>IWDisateur</strong> : il prépare les mods détectés et affiche, en fin d’installation, un récapitulatif des mods préparés.</li><li>Installez ensuite les mods BG2EE choisis, désormais préparés pour IWDEE.</li></ol><div class="backtop"><a href="#top">Retour en haut</a></div></section><section class="content" id="mods"><h2>Mods pris en charge et lieux de départ</h2><p>Les emplacements ci-dessous indiquent où trouver le contenu ajouté par chaque mod. Les liens permettent également de consulter les pages des mods.</p><h3 id="categorie-1">Marchands (9)</h3><table class="mods" style="table-layout:fixed;"><colgroup><col style="width:320px;"/><col style="width:auto;"/></colgroup><thead><tr><th>Mod</th><th>Lieu, déclenchement ou particularité</th></tr></thead><tbody>
+<tr><td><strong><a href="https://akadis.baldursgateworld.fr/Mystigan/MystiganEn.html" rel="noopener noreferrer" target="_blank">Mystigan</a></strong></td><td>Kuldahar</td></tr>
+<tr><td><strong><a href="https://github.com/Spellhold-Studios/Unusual-Oddities-Shop" rel="noopener noreferrer" target="_blank">The Unusual Oddities Shop</a></strong></td><td>Kuldahar</td></tr>
+<tr><td><strong><a href="https://github.com/Pocket-Plane-Group/Under-Respresented_Items" rel="noopener noreferrer" target="_blank">Under-Represented Items Mod</a></strong></td><td>Kuldahar, forge de Coulon ; Bois Isolé, comptoir du commerce</td></tr>
+<tr><td><strong><a href="https://github.com/The-Gate-Project/DGItems" rel="noopener noreferrer" target="_blank">DGItems</a></strong></td><td>Kuldahar, Orrick</td></tr>
+<tr><td><strong><a href="https://github.com/The-Gate-Project/Sir_Renal" rel="noopener noreferrer" target="_blank">Sir Renal</a></strong></td><td>Kuldahar, temple d’Ilmater</td></tr>
+<tr><td><strong><a href="https://github.com/Spellhold-Studios/Darron" rel="noopener noreferrer" target="_blank">Darron</a></strong></td><td>Kuldahar, au nord, entre les racines de l’arbre</td></tr>
+<tr><td><strong><a href="https://github.com/The-Gate-Project/RTT-ItemPack" rel="noopener noreferrer" target="_blank">RTT ItemPack</a></strong></td><td>Bois Isolé, Kiéran Nye. Si le contenu est réparti : village caché des svirfnebelins, différents marchands du Bois Isolé et Édion Caradoc</td></tr>
+<tr><td><strong><a href="https://github.com/Black-Wyrm-Lair/Volcano_Pack" rel="noopener noreferrer" target="_blank">The Improved Volcano! Pack</a></strong></td><td>Bois Isolé, devant le temple de Waukyne</td></tr>
+<tr><td><strong><a href="https://github.com/The-Gate-Project/IRStore" rel="noopener noreferrer" target="_blank">IRStore</a></strong></td><td>Kuldahar ; Bois Isolé ; Trial of the Luremaster, cachette de Hobart</td></tr>
+</tbody></table><h3 id="categorie-2">Objets et sorts (8)</h3><table class="mods" style="table-layout:fixed;"><colgroup><col style="width:320px;"/><col style="width:auto;"/></colgroup><thead><tr><th>Mod</th><th>Lieu, déclenchement ou particularité</th></tr></thead><tbody>
+<tr><td><strong><a href="https://github.com/The-Gate-Project/VolcanicArmoury" rel="noopener noreferrer" target="_blank">Volcanic Armoury</a></strong></td><td>Objets répartis entre de nombreux marchands ; active le magasin de l’Ombre du soir après la quête de l’anneau</td></tr>
+<tr><td><strong><a href="https://github.com/shohysie/Isaac-s_Missile_Storm" rel="noopener noreferrer" target="_blank">Isaac’s Missile Storm</a></strong></td><td>Kuldahar, Orrick le Gris ; Bois Isolé, Kiéran Nye</td></tr>
+<tr><td><strong><a href="https://github.com/Plutonium-X/1D_NPC_Tortured" rel="noopener noreferrer" target="_blank">The Tortured Soul Quest</a></strong></td><td>Vallée des Ombres, tombe située après le plateau avec la statue</td></tr>
+<tr><td><strong><a href="https://github.com/Spellhold-Studios/Heart-of-the-Wood" rel="noopener noreferrer" target="_blank">Heart of the Wood</a></strong></td><td>Main tranchée, tour de Sheverash, quatrième étage</td></tr>
+<tr><td><strong><a href="https://github.com/Spellhold-Studios/Demon-Summoning-Ritual" rel="noopener noreferrer" target="_blank">Demon Summoning Ritual</a></strong></td><td>Profondorn, Malavon</td></tr>
+<tr><td><strong><a href="https://github.com/Spellhold-Studios/Red-Dragon-Summoning-Spell" rel="noopener noreferrer" target="_blank">Red Dragon Summoning</a></strong></td><td>Trial of the Luremaster, Hobart</td></tr>
+<tr><td><strong><a href="https://github.com/The-Gate-Project/Saradas_Magic" rel="noopener noreferrer" target="_blank">Saradas Magic (version BGEE)</a></strong></td><td>Kuldahar, temple d’Ilmater</td></tr>
+<tr><td><strong><a href="https://www.shsforums.net/topic/37700-rod-of-refuge/" rel="noopener noreferrer" target="_blank">Rod of Refuge</a></strong></td><td>Mythos, prêtre de Myrkul dans le tombeau de Kresselack</td></tr>
+</tbody></table><h3 id="categorie-3">PNJ One Day (7)</h3><table class="mods" style="table-layout:fixed;"><colgroup><col style="width:320px;"/><col style="width:auto;"/></colgroup><thead><tr><th>Mod</th><th>Lieu, déclenchement ou particularité</th></tr></thead><tbody>
+<tr><td><strong><a href="https://github.com/Plutonium-X/1D_NPC_Larsha" rel="noopener noreferrer" target="_blank">Larsha</a></strong></td><td>Havredest ; romance incluse</td></tr>
+<tr><td><strong><a href="https://github.com/Plutonium-X/1D_NPC_Moddie" rel="noopener noreferrer" target="_blank">Moddie</a></strong></td><td>Havredest, près du groupe de loups avant les orques</td></tr>
+<tr><td><strong><a href="https://github.com/toopok4k3/Morg_BG1" rel="noopener noreferrer" target="_blank">Morgul</a></strong></td><td>Passe de Kuldahar ; nouvelle entrée vers une nouvelle zone. Attention : zone dangereuse pour les personnages de bas niveau</td></tr>
+<tr><td><strong><a href="https://github.com/Plutonium-X/1D_NPC_Chiara">Chiara</a></strong></td><td>Kuldahar, étage de l’hôtel « L’Ombre du soir » ; Jabob au temple d’Ilmater. Pas de soldat amnien</td></tr>
+<tr><td><strong><a href="https://github.com/Plutonium-X/1D_NPC_Malthis" rel="noopener noreferrer" target="_blank">Malthis</a></strong></td><td>Vallée des Ombres, à l’entrée. Contact à l’étage de l’hôtel « L’Ombre du soir » ; rencontres et combats en extérieur, la nuit. Attention : rencontre possible avec des vampires très tôt dans le jeu</td></tr>
+<tr><td><strong><a href="https://github.com/Plutonium-X/1D_NPC_Horace" rel="noopener noreferrer" target="_blank">Horace</a></strong></td><td>Vallée des Ombres, temple de Myrkul</td></tr>
+<tr><td><strong><a href="https://github.com/Plutonium-X/1D_NPC_Xardas" rel="noopener noreferrer" target="_blank">Xardas (niveau 16)</a></strong></td><td>Kuldahar, si le groupe est de niveau 15 ou plus et que le mode Cœur de Furie est activé</td></tr>
+</tbody></table><h3 id="categorie-4">Arènes de combat (1)</h3><table class="mods" style="table-layout:fixed;"><colgroup><col style="width:320px;"/><col style="width:auto;"/></colgroup><thead><tr><th>Mod</th><th>Lieu, déclenchement ou particularité</th></tr></thead><tbody>
+<tr><td><strong><a href="https://github.com/trow/Umbra-of-Torto" rel="noopener noreferrer" target="_blank">Umbra of Torto</a></strong></td><td>Bois Isolé, chariot à tonneaux derrière la maison du maire. L’anneau ne peut être utilisé qu’au Bois Isolé.</td></tr>
+</tbody></table><h3 id="categorie-5">Quêtes (3)</h3><table class="mods" style="table-layout:fixed;"><colgroup><col style="width:320px;"/><col style="width:auto;"/></colgroup><thead><tr><th>Mod</th><th>Lieu, déclenchement ou particularité</th></tr></thead><tbody>
+<tr><td><strong><a href="https://github.com/Black-Wyrm-Lair/TowerOfDeception" rel="noopener noreferrer" target="_blank">Tower of Deception</a></strong></td><td>Kuldahar, auberge « La Cave aux racines », chapitre 3 minimum</td></tr>
+<tr><td><strong><a href="https://github.com/Pocket-Plane-Group/Dungeon_Crawl" rel="noopener noreferrer" target="_blank">Dungeon Crawl</a></strong></td><td>Bois Isolé, auberge « Le Gibet siffleur »</td></tr>
+<tr><td><strong><a href="https://github.com/Argent77/A7-TestYourMettle" rel="noopener noreferrer" target="_blank">Test Your Mettle</a></strong></td><td>Modrons en maraude sur l’île aux Tertres</td></tr>
+</tbody></table><h3 id="categorie-6">Divers (3)</h3><table class="mods" style="table-layout:fixed;"><colgroup><col style="width:320px;"/><col style="width:auto;"/></colgroup><thead><tr><th>Mod</th><th>Lieu, déclenchement ou particularité</th></tr></thead><tbody>
+<tr><td><strong><a href="https://github.com/Spellhold-Studios/Miscellaneous/raw/refs/heads/main/mods/w_packmule-v1.4b.zip" rel="noopener noreferrer" target="_blank">W_Packmule</a></strong></td><td>Kuldahar, à l’entrée</td></tr>
+<tr><td><strong><a href="https://github.com/shohysie/RevisitOldHaunt/" rel="noopener noreferrer" target="_blank">Revisit The Old Haunt</a></strong></td><td>En lançant Souhait limité ou Souhait</td></tr>
+<tr><td><strong><a href="https://github.com/Selphira/SelphiraTweaks" rel="noopener noreferrer" target="_blank">SelphiraTweaks</a></strong></td><td>Bonus : gain d’expérience en désamorçant les pièges</td></tr>
+</tbody></table><div class="backtop"><a href="#top">Retour en haut</a></div></section><section class="content" id="versions"><h2>Mise à jour</h2><dl class="history">
+<dt>v3.5</dt><dd><ul><li>Correction d’une erreur de frappe dans le code de Test Your Mettle.</li><li>Remplacement du mod Umbra of T.R.O.W par Umbra of Torto, dans une version plus récente.</li><li>Remplacement des readmes PDF par des readmes HTML.</li><li>Ajout du mod Rod of Refuge.</li><li>Désormais, le mod indique en fin d’installation tous les mods qu’il a préparés.</li></ul></dd><dt>v3.1</dt><dd><ul><li>Correction importante pour Test Your Mettle : sans cette correction, les lanceurs de sorts font planter le jeu.</li></ul></dd><dt>v3</dt><dd><ul><li>Ajout de Morgul (PNJ).</li><li>Correction concernant Malthis.</li></ul></dd><dt>v2.1</dt><dd><ul><li>Autre correction sur Larsha.</li></ul></dd><dt>v2</dt><dd><ul><li>Suppression de la prise en charge de Ooze’s Lounge et Tales of the Deep Garden, Lava ayant exprimé son désaccord.</li></ul></dd><dt>v1.1</dt><dd><ul><li>Correction concernant Larsha.</li></ul></dd></dl><div class="backtop"><a href="#top">Retour en haut</a></div></section></div></div></body></html>

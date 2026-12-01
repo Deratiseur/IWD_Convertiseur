@@ -1,6 +1,8 @@
 BACKUP ~Derats_IWDisateur/Backup~
 AUTHOR ~Deratiseur, at the_deratiseur@hotmail.com~
-VERSION ~v3.1~
+VERSION ~v3.5~
+
+README ~Derats_IWDisateur/Documents/Readme_%LANGUAGE%.html~
 
 LANGUAGE ~Francais~
 	~French~
@@ -297,6 +299,14 @@ REPLACE_TEXTUALLY ~347.289],0)~ ~437.410],W)~
 COPY ~saradas_magic/!SARADAS.d~ ~saradas_magic/!SARADAS.d~
 REPLACE_TEXTUALLY ~protagonist~ ~LastTalkedToBy~
 END
+
+ACTION_IF DIRECTORY_EXISTS ~Refuge~ BEGIN //Rof of Refuge
+COPY ~Refuge/Setup-Refuge.tp2~ ~Refuge/Setup-Refuge.tp2~
+REPLACE_TEXTUALLY ~Bhcrypt.cre~ ~Mytos.cre~
+REPLACE_TEXTUALLY ~K0rod01.itm~ ~K0rod01~
+END
+
+//Stuff of the Magy
 
 
 ///////////////////////////  One Day Npcs (cheatés)  ///////////////////////////
@@ -721,13 +731,27 @@ END
 
 ///////////////////////////  Arènes  ///////////////////////////
 
-ACTION_IF DIRECTORY_EXISTS ~UoT~ BEGIN //Arena of T.R.O.W
+ACTION_IF DIRECTORY_EXISTS ~UoT~ BEGIN //Arena of Torto
 COPY ~Uot/Setup-UoT.tp2~ ~Uot/Setup-UoT.tp2~
 REPLACE_TEXTUALLY ~25Dialog~ ~IWDEE~
 REPLACE_TEXTUALLY ~bg2ee eet~ ~bg2ee iwdee eet~
-COPY ~UoT\Areas\Teleport\UTRingExtendScript.baf~ ~UoT\Areas\Teleport\UTRingExtendScript.baf~
-REPLACE_TEXTUALLY ~Global("UTGiveRing","MYAREA",0)~ ~Global("UTGiveRing","MYAREA",0)
-	LevelGT(Player1,13)~
+REPLACE_TEXTUALLY ~AR3000.ARE~ ~AR9100.ARE~
+REPLACE_TEXTUALLY ~= 2000~ ~= 1930~
+REPLACE_TEXTUALLY ~= 570~ ~= 600~
+REPLACE_TEXTUALLY ~= 1996~ ~= 1928~
+REPLACE_TEXTUALLY ~= 564~ ~= 595~
+REPLACE_TEXTUALLY ~= 2006~ ~= 1938~
+REPLACE_TEXTUALLY ~= 576~ ~= 601~
+REPLACE_TEXTUALLY ~1999~ ~1930~
+REPLACE_TEXTUALLY ~1995~ ~1928~
+REPLACE_TEXTUALLY ~ 2001~ ~ 1935~
+REPLACE_TEXTUALLY ~ 2005~ ~ 1938 ~
+REPLACE_TEXTUALLY ~574~ ~602~
+REPLACE_TEXTUALLY ~567~ ~599~
+REPLACE_TEXTUALLY ~565~ ~595~
+REPLACE_TEXTUALLY ~572~ ~596~
+COPY ~UoT\Scripts\UTRingExtendScript.baf~ ~UoT\Scripts\UTRingExtendScript.baf~
+REPLACE_TEXTUALLY ~AR3000~ ~AR9100~
 END
 
 ACTION_IF DIRECTORY_EXISTS ~A7-TestYourMettle~ BEGIN //Test Your Mettle
@@ -753,8 +777,8 @@ REPLACE_TEXTUALLY "// expanding areas" "/*
 // expanding areas"
 REPLACE_TEXTUALLY "BEGIN @11" "*/
 BEGIN @11"
-REPLACE_TEXTUALLY "Adding rogue modrons to Planar Sphere" "Adding rogue modrons to the bridge between towers
-EXTEND_TOP ~ar9300.bcs~ ~Derats_IWDisateur/Quests/Mettle/spwnm.baf~"
+REPLACE_TEXTUALLY "Adding rogue modrons to Planar Sphere" "Adding rogue modrons to the Burial Isle"
+EXTEND_TOP ~ar9300.bcs~ ~Derats_IWDisateur/Quests/Mettle/spwnm.baf~
 COPY ~A7-TestYourMettle/Scripts/a7#dron3.baf~ ~A7-TestYourMettle/Scripts/a7#dron3.baf~
 REPLACE_TEXTUALLY "TriggerOverride(LastSeenBy(Myself)," "NextTriggerObject(LastSeenBy(Myself))
  "
@@ -769,6 +793,48 @@ REPLACE_TEXTUALLY "SAY UNIDENTIFIED_DESC @2130" "SAY UNIDENTIFIED_DESC @2130 SAY
 REPLACE_TEXTUALLY "SAY UNIDENTIFIED_DESC @2131" "SAY UNIDENTIFIED_DESC @2131 SAY NAME1 @99998"
 REPLACE_TEXTUALLY "SAY IDENTIFIED_DESC @2131" "SAY IDENTIFIED_DESC @2131  SAY NAME2 @99998"
 END
+
+/*
+ACTION_IF DIRECTORY_EXISTS ~ToA~ BEGIN // Tales of Anegh
+APPEND ~Spell.ids~ ~2709 WIZARD_TATTOOS_OF_POWER
+2989 EFFECT_ONLY
+3644 BALOR_FIRE_SHIELD
+3657 DO_SOME_EFFECTS
+3688 BLACK_DRAGON_PLANT
+3780 FLASHY_DEATH_3
+3781 FLASHY_DEATH_2
+3782 FLASHY_DEATH_1
+3793 FLASHY_DEATH_YEAH
+3794 FLASHY_4
+3795 FLASHY_3
+3796 FLASHY_2
+3797 FLASHY_1
+3689 BLACK_DRAGON_INSECT
+3691 BLACK_DRAGON_BREATH
+3693 RED_DRAGON_HIT
+3694 DRAGON_STONE_SKIN
+3695 DRAGON_WING_BUFFET
+3882 VAMPIRE_FEAR
+3883 VAMPIRE_DOMINATION
+3894 RED_DRAGON_BREATH
+3895 DRAGON_FEAR
+3964 VAMPIRE_GAS_FORM_CHANGE
+3999 TANARI_PARALYZE~
+COPY ~ToA/setup-toa.TP2~ ~ToA/setup-toa.TP2~
+REPLACE_TEXTUALLY ~bgt eet tob bg2ee~	~bgt eet tob bg2ee iwdee~
+REPLACE_TEXTUALLY "EXTEND_BOTTOM ~AR5500.bcs~ ~ToA/base/baf/area/AR5500.baf~" ""
+REPLACE_TEXTUALLY ~AR0700.bcs~ ~AR2100.bcs~
+REPLACE_TEXTUALLY "BEGIN @10003" "BEGIN @10003 DEPRECATED ~Non disponible sur IWDEE~"
+REPLACE_TEXTUALLY "BEGIN @10005" "BEGIN @10005 DEPRECATED ~Non disponible sur IWDEE~"
+REPLACE_TEXTUALLY "BEGIN @392" "BEGIN @392 DEPRECATED ~Non disponible sur IWDEE~"
+REPLACE_TEXTUALLY "ToA/base/mos/%res%" "ToA/base/mos/EE"
+COPY ~ToA/base/baf/area/AR0700.baf~ ~ToA/base/baf/area/AR0700.baf~
+REPLACE_TEXTUALLY ",5)" ",3)"
+
+END
+COPY ~ToA/base/baf/Z_MCLER.baf~ ~ToA/base/baf/Z_MCLER.baf~
+REPLACE_TEXTUALLY "WIZARD_FOG_CLOUD" "WIZARD_SUFFOCATE"
+*/
 
 
 
@@ -802,4 +868,137 @@ REPLACE_TEXTUALLY ~bg2ee eet~ ~bg2ee iwdee eet~
 END
 
 
+
+// Recapitulatif des mods prepares pour IWDEE
+PRINT @100
+ACTION_IF DIRECTORY_EXISTS ~abystore~ BEGIN
+  PRINT ~  - The Unusual Oddities Shop~
+END
+
+ACTION_IF DIRECTORY_EXISTS ~underrep~ BEGIN
+  PRINT ~  - Under-Represented Items~
+END
+
+ACTION_IF DIRECTORY_EXISTS ~rttitempack~ BEGIN
+  PRINT ~  - RTT item pack~
+END
+
+ACTION_IF DIRECTORY_EXISTS ~Mystigan~ BEGIN
+  PRINT ~  - Mystigan~
+END
+
+ACTION_IF DIRECTORY_EXISTS ~Darron~ BEGIN
+  PRINT ~  - Darron~
+END
+
+ACTION_IF DIRECTORY_EXISTS ~Renal~ BEGIN
+  PRINT ~  - Sir Renal~
+END
+
+ACTION_IF DIRECTORY_EXISTS ~volcano~ BEGIN
+  PRINT ~  - The Improved Volcano! Pack~
+END
+
+ACTION_IF DIRECTORY_EXISTS ~IRStore~ BEGIN
+  PRINT ~  - IRstore~
+END
+
+ACTION_IF DIRECTORY_EXISTS ~DGItems~ BEGIN
+  PRINT ~  - DGItems~
+END
+
+ACTION_IF DIRECTORY_EXISTS ~VolcanicArmoury~ BEGIN
+  PRINT ~  - Volcanic Armoury~
+END
+
+ACTION_IF DIRECTORY_EXISTS ~Isaac's_Missile_Storm~ BEGIN
+  PRINT ~  - Isaac's Missile Storm~
+END
+
+ACTION_IF DIRECTORY_EXISTS ~TTSQ~ BEGIN
+  PRINT ~  - The Tortured Soul Quest~
+END
+
+ACTION_IF DIRECTORY_EXISTS ~heartwood~ BEGIN
+  PRINT ~  - Heart of the Wood~
+END
+
+ACTION_IF DIRECTORY_EXISTS ~dsr~ BEGIN
+  PRINT ~  - Demon Summoning Ritual~
+END
+
+ACTION_IF DIRECTORY_EXISTS ~dragonsummon~ BEGIN
+  PRINT ~  - Red Dragon Summoning Spell~
+END
+
+ACTION_IF DIRECTORY_EXISTS ~saradas_magic~ BEGIN
+  PRINT ~  - Saradas magic~
+END
+
+ACTION_IF DIRECTORY_EXISTS ~Refuge~ BEGIN
+  PRINT ~  - Rod of Refuge~
+END
+
+
+ACTION_IF DIRECTORY_EXISTS ~Horace~ BEGIN
+  PRINT ~  - Horace~
+END
+
+ACTION_IF DIRECTORY_EXISTS ~Malthis~ BEGIN
+  PRINT ~  - Malthis~
+END
+
+ACTION_IF DIRECTORY_EXISTS ~Xardas~ BEGIN
+  PRINT ~  - Xardas~
+END
+
+ACTION_IF DIRECTORY_EXISTS ~Chiara~ BEGIN
+  PRINT ~  - Chiara~
+END
+
+ACTION_IF DIRECTORY_EXISTS ~FoxMonster~ BEGIN
+  PRINT ~  - Moddie~
+END
+
+ACTION_IF DIRECTORY_EXISTS ~Larsha~ BEGIN
+  PRINT ~  - larsha~
+END
+
+ACTION_IF DIRECTORY_EXISTS ~k4morgul~ BEGIN
+  PRINT ~  - morgul~
+END
+
+ACTION_IF DIRECTORY_EXISTS ~tod~ BEGIN
+  PRINT ~  - Tower of Deception~
+END
+
+ACTION_IF DIRECTORY_EXISTS ~DC~ BEGIN
+  PRINT ~  - Dungeon Crawl~
+END
+
+ACTION_IF DIRECTORY_EXISTS ~UoT~ BEGIN
+  PRINT ~  - Arena of Torto~
+END
+
+/*
+ACTION_IF DIRECTORY_EXISTS ~TOA~ BEGIN
+  PRINT ~  - Tales of Anegh~
+END
+*/
+
+ACTION_IF DIRECTORY_EXISTS ~A7-TestYourMettle~ BEGIN
+  PRINT ~  - Test Your Mettle~
+END
+
+ACTION_IF DIRECTORY_EXISTS ~w_packmule~ BEGIN
+  PRINT ~  - Packmule~
+END
+
+ACTION_IF DIRECTORY_EXISTS ~RevisitOldHaunt~ BEGIN
+  PRINT ~  - Revisit the Old Haunt~
+END
+
+ACTION_IF DIRECTORY_EXISTS ~SelphiraTweaks~ BEGIN
+  PRINT ~  - Selphira Tweaks~
+END
 
